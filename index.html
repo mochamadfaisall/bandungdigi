@@ -1,392 +1,894 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" class="scroll-smooth">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Your description">
-    <meta name="author" content="Your name">
+    <title>Bandung Digicamp - Akselerasi Bisnis di Era Digital</title>
 
-    <!-- OG Meta Tags to improve the way the post looks when you share the page on Facebook, Twitter, LinkedIn -->
-	<meta property="og:site_name" content="" /> <!-- website name -->
-	<meta property="og:site" content="" /> <!-- website link -->
-	<meta property="og:title" content=""/> <!-- title shown in the actual shared post -->
-	<meta property="og:description" content="" /> <!-- description shown in the actual shared post -->
-	<meta property="og:image" content="" /> <!-- image link, make sure it's jpg -->
-	<meta property="og:url" content="" /> <!-- where do you want your post to link to -->
-	<meta name="twitter:card" content="summary_large_image"> <!-- to have large image post format in Twitter -->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Memilih font yang lebih bold dan modern -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
 
-    <!-- Webpage Title -->
-    <title>BANDUNG DIGICAMP</title>
-    
-    <!-- Styles -->
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="css/fontawesome-all.min.css" rel="stylesheet">
-    <link href="css/swiper.css" rel="stylesheet">
-	<link href="css/styles.css" rel="stylesheet">
-	
-	<!-- Favicon  -->
-    <link rel="icon" href="images/digicamp.svg">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#00A5E3',   // Cyan (Bottom Chevron)
+                        secondary: '#F48221', // Orange (Top Chevron)
+                        navy: '#576480',      // Muted Navy (Brand Text)
+                        dark: '#0f172a',      // General Dark
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                        'marquee': 'marquee 30s linear infinite',
+                        'marquee2': 'marquee2 30s linear infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(40px, -60px) scale(1.2)' },
+                            '66%': { transform: 'translate(-30px, 30px) scale(0.8)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        marquee2: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(0%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- Core Setup & Custom Scrollbar --- */
+        body {
+            background-color: #fafafa;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* --- Noise & Grid Patterns (Modern Startup Look) --- */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+        }
+
+        .bg-grid-dark {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* --- Text Gradients using Brand Colors --- */
+        .text-gradient {
+            background: linear-gradient(to right, #F48221, #facc15, #F48221);
+            background-size: 200% auto;
+            color: #000;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+
+        .text-gradient-brand {
+            background: linear-gradient(to right, #00A5E3, #576480, #00A5E3);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* --- Ultra Glassmorphism --- */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .glass-dark {
+            background: rgba(87, 100, 128, 0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* --- Hero Background --- */
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.85), rgba(87, 100, 128, 0.90)), url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* --- Service Cards Premium Hover --- */
+        .service-card {
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            box-shadow: 0 20px 40px rgba(0, 165, 227, 0);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(0, 165, 227, 0.3);
+        }
+
+        .service-card:hover::after {
+            box-shadow: 0 25px 50px -12px rgba(0, 165, 227, 0.15);
+        }
+
+        /* --- Animasi Reveal Sinematik (Blur to Focus) --- */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(60px);
+            filter: blur(12px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            filter: blur(12px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            filter: blur(12px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-up.active,
+        .reveal-left.active,
+        .reveal-right.active {
+            opacity: 1;
+            transform: translate(0, 0);
+            filter: blur(0);
+        }
+
+        /* Delay utility untuk animasi stagger */
+        .delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .delay-200 {
+            transition-delay: 200ms;
+        }
+
+        .delay-300 {
+            transition-delay: 300ms;
+        }
+
+        .delay-400 {
+            transition-delay: 400ms;
+        }
+
+        .delay-500 {
+            transition-delay: 500ms;
+        }
+
+        /* Disable marquee animation on hover */
+        .marquee-container:hover .animate-marquee,
+        .marquee-container:hover .animate-marquee2 {
+            animation-play-state: paused;
+        }
+    </style>
 </head>
-<body>
-    
-    <!-- Navigation -->
-    <nav id="navbar" class="navbar navbar-expand-lg fixed-top navbar-dark" aria-label="Main navigation">
-        <div class="container">
 
-            <!-- Image Logo -->
-            <!-- Text Logo - Use this if you don't have a graphic logo -->
-            <!-- <a class="navbar-brand logo-text" href="index.html">Desi</a> -->
+<body class="font-sans text-gray-800 antialiased bg-grid-pattern relative">
 
-            <button class="navbar-toggler p-0 border-0" type="button" id="navbarSideCollapse" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+    <!-- --- Navigation --- -->
+    <nav class="fixed w-full z-50 transition-all duration-500 py-4" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#home" class="flex items-center gap-2 group">
+                        <div
+                            class="relative overflow-hidden  px-2 py-1.5 transition-transform duration-500 group-hover:scale-105 ">
+                            <img src="images/logo.png" alt="Bandung Digital Camp Logo"
+                                class="h-9 md:h-11 w-auto object-contain"
+                                onerror="this.onerror=null; this.src='https://via.placeholder.com/200x60/ffffff/576480?text=Digicamp';">
+                        </div>
+                    </a>
+                </div>
 
-            <div class="navbar-collapse offcanvas-collapse" id="navbarsExampleDefault">
-                <ul class="navbar-nav ms-auto navbar-nav-scroll">
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#header">Home</a>
-                    </li>
-                    <li class="nav-item">
-                       <a class="nav-link" href="#introduction">Vision</a>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#services">Services</a>
-                    </li>
-                    </li>
-                    <li class="nav-item">
-                      <li class="nav-item">
-                     <a class="nav-link" href="#projects">Projects</a>
-                        <li class="nav-item">
-                      <li class="nav-item">
-                     <a class="nav-link" href="#contact">Contact</a>
-                        <li class="nav-item">
-                    
-    <!-- Kode Embed Google Maps -->
-   
-                    </li>
-                </ul>
-              
-                        </a>
-                    </span>
-                </span>
-            </div> <!-- end of navbar-collapse -->
-        </div> <!-- end of container -->
-    </nav> <!-- end of navbar -->
-    <!-- end of navigation -->
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-2 items-center glass-dark px-6 py-2 rounded-full" id="nav-pill">
+                    <a href="#home"
+                        class="nav-link px-4 py-2 rounded-full font-medium text-sm transition-all text-white hover:bg-white/10">Home</a>
+                    <a href="#about"
+                        class="nav-link px-4 py-2 rounded-full font-medium text-sm transition-all text-white hover:bg-white/10">About</a>
+                    <a href="#services"
+                        class="nav-link px-4 py-2 rounded-full font-medium text-sm transition-all text-white hover:bg-white/10">Services</a>
+                    <a href="#clients"
+                        class="nav-link px-4 py-2 rounded-full font-medium text-sm transition-all text-white hover:bg-white/10">Clients</a>
+                </div>
 
-      
-    <!-- Header -->
-    <header id="header" class="header">
-        <div class="header-content">
-            <div class="container">
-                <div class="row">
-                    <div class="col-lg-13">
-                        <h1 class="h1-large">BANDUNG DIGITAL CAMP</h1>
-                           <h1 class="h2-small">Akselerasi Bisnis di Era Digital dengan Solusi Pemasaran Terintegrasi</h1>
-                        <a class="btn-solid-lg" href="#introduction">DIGICAMP</a>
-                    </div> <!-- end of col -->
-                </div> <!-- end of row -->
-            </div> <!-- end of container -->
-        </div> <!-- end of header-content -->
-        
-        <!-- Video Background -->
-        <video autoplay loop muted id="video-background" poster="images/header-" playsinline>
-            <source src="images/header-background-video.mp4" type="video/mp4" />
-        </video>
-        <!-- end of video background -->
-
-    </header> <!-- end of header -->
-    <!-- end of header -->
-
-
-    <!-- Introduction -->
-    <div id="introduction" class="cards-1">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <h2 class="h2-heading">ABOUT US</h2>
-                    <p class="p-heading">PT Bandung Digital Camp adalah perusahaan konsultan pemasaran yang hadir sebagai pusat layanan terbaik dan terlengkap di bidang Digital/Online Marketing. Kami percaya bahwa di era disrupsi ini, adaptasi digital bukan lagi pilihan, melainkan keharusan. 
-.</p>
-<p class="p-heading">Kami berkomitmen untuk menjadi mitra strategis yang membantu klien membangun ekosistem pemasaran digital yang kokoh, mulai dari peningkatan skill sumber daya manusia hingga eksekusi strategi pemasaran yang berdampak langsung pada pertumbuhan bisnis.. 
-.</p>
- <h2> VISION </h2>
-                            
-                            <p><strong></strong> Menjadi pusat inkubasi dan solusi digital marketing terdepan yang memberdayakan ekonomi kreatif di tingkat nasional..</p>
-                            <br>
-                            <h2> MISION </h2>
-                            <strong></strong>    1. Memberikan edukasi digital yang aplikatif dan up-to-date. </p>
-    2. Menyediakan layanan pemasaran terintegrasi dengan teknologi terkini. </p>
-    3. Membangun sinergi antara talenta digital berbakat dengan kebutuhan industri.. </p>
-                </div> <!-- end of col -->
-           
-                    <!-- end of card -->
-
-                    <!-- Card -->
-                   
+                <div class="hidden md:flex relative group">
+                    <!-- Glowing aura effect using brand colors -->
+                    <div
+                        class="absolute -inset-0.5 bg-gradient-to-r from-primary to-secondary rounded-full blur opacity-40 group-hover:opacity-100 transition duration-500 group-hover:duration-200">
                     </div>
-                    <!-- end of card -->
+                    <a href="#contact"
+                        class="relative inline-flex items-center justify-center px-6 py-2.5 font-medium text-white bg-navy rounded-full transition-all hover:bg-dark">
+                        Hubungi Kami <i
+                            class="fa-solid fa-arrow-right text-xs ml-2 transition-transform group-hover:translate-x-1"></i>
+                    </a>
+                </div>
 
-                </div> <!-- end of col -->
-            </div> <!-- end of row -->
-        </div> <!-- end of container -->
-    </div> <!-- end of cards-1 -->
-    <!-- end of introduction -->
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center glass-dark p-2 rounded-xl" id="mobile-btn-container">
+                    <button id="mobile-menu-btn" class="focus:outline-none text-white transition-colors px-1">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
 
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white/95 backdrop-blur-3xl border-t border-gray-100 overflow-hidden shadow-2xl absolute w-full left-0 top-full transition-all duration-300 origin-top transform scale-y-0 opacity-0 rounded-b-[2rem]">
+            <div class="px-6 pt-6 pb-8 space-y-2">
+                <a href="#home"
+                    class="mobile-link flex items-center justify-between px-5 py-4 text-base font-bold text-gray-800 hover:bg-blue-50 hover:text-primary rounded-2xl transition-all">Home
+                    <i class="fa-solid fa-arrow-right-long opacity-30"></i></a>
+                <a href="#about"
+                    class="mobile-link flex items-center justify-between px-5 py-4 text-base font-bold text-gray-800 hover:bg-blue-50 hover:text-primary rounded-2xl transition-all">About
+                    <i class="fa-solid fa-arrow-right-long opacity-30"></i></a>
+                <a href="#services"
+                    class="mobile-link flex items-center justify-between px-5 py-4 text-base font-bold text-gray-800 hover:bg-blue-50 hover:text-primary rounded-2xl transition-all">Services
+                    <i class="fa-solid fa-arrow-right-long opacity-30"></i></a>
+                <a href="#clients"
+                    class="mobile-link flex items-center justify-between px-5 py-4 text-base font-bold text-gray-800 hover:bg-blue-50 hover:text-primary rounded-2xl transition-all">Clients
+                    <i class="fa-solid fa-arrow-right-long opacity-30"></i></a>
+                <div class="pt-4 mt-2 border-t border-gray-100">
+                    <a href="#contact"
+                        class="mobile-link flex items-center justify-center gap-2 w-full px-5 py-4 text-base font-bold text-white bg-navy hover:bg-primary rounded-2xl transition-all shadow-xl">Hubungi
+                        Kami <i class="fa-solid fa-paper-plane"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
 
-    <!-- Details -->
-	<div class="split">
-		<div class="area-1">
-		</div><!-- end of area-1 on same line and no space between comments to eliminate margin white space --><div class="area-2 bg-gray">
-            <div class="container">    
-                <div class="row">
-                    <div class="col-lg-12">     
-                        
-                        <!-- Text Container -->
-                        <div class="text-container">
-                            <h2>OUR SERVICES</h2>
-                            <p>Kami menawarkan solusi end-to-end yang dirancang untuk menjawab tantangan pasar digital</p>
-                            
-                            <p><strong>Education & Training -</strong>  Pelatihan, Kursus, Private, Workshop, hingga Bootcamp intensif untuk menguasai skill digital marketing.</p>
-                            <p><strong>Mentoring & Coaching -</strong> Pendampingan eksklusif untuk memastikan strategi bisnis Anda berjalan di jalur yang benar. </p>
-                            <p><strong>Marketing Agency -</strong> Bertindak sebagai agen pemasaran profesional untuk melejitkan penjualan produk Anda.</p>
-                            <p><strong>Social Media Management -</strong> Jasa kelola konten dan interaksi media sosial secara profesional dan kreatif. </p>
-                            <p><strong>Product Branding -</strong> Membangun identitas visual dan pesan brand yang kuat agar mudah diingat konsumen. </p>
-                            <p><strong>Talent Hub -</strong> Membangun identitas visual dan pesan brand yang kuat agar mudah diingat konsumen. </p>
-                            <p><strong>Tech & Support System -</strong> Pengembangan Website, Landing Page, dan Aplikasi sebagai infrastruktur digital utama. </p>
-                        </div> <!-- end of text-container -->
-                        <!-- end of text container -->
+    <!-- --- Hero Section (Ultra Premium) --- -->
+    <section id="home"
+        class="hero-bg bg-grid-dark min-h-[100svh] flex items-center pt-24 pb-12 overflow-hidden relative">
+        <!-- Floating Abstract Orbs with Brand Colors -->
+        <div
+            class="absolute top-[20%] right-[10%] w-[500px] h-[500px] bg-[#00A5E3]/40 rounded-full mix-blend-screen filter blur-[120px] animate-blob pointer-events-none">
+        </div>
+        <div class="absolute bottom-[10%] left-[5%] w-[400px] h-[400px] bg-[#F48221]/30 rounded-full mix-blend-screen filter blur-[100px] animate-blob delay-200 pointer-events-none"
+            style="animation-delay: 2s;"></div>
+        <div class="absolute top-[40%] left-[30%] w-[300px] h-[300px] bg-[#576480]/40 rounded-full mix-blend-screen filter blur-[80px] animate-blob pointer-events-none"
+            style="animation-delay: 4s;"></div>
 
-                    </div> <!-- end of col -->
-                </div> <!-- end of row -->
-            </div> <!-- end of container -->
-		</div> <!-- end of area-2 -->
-    </div> <!-- end of split -->
-    <!-- end of details -->
-
-
-    <!-- Services 1 -->
-    <div id="services" class="basic-1">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-7">
-                    <div class="image-container">
-                         <button onclick="topFunction()" id="myBtn">
-        <img src="images/digital.jpg" alt="alternative">
-    </button>
-                    </div> <!-- end of image-container -->
-                </div> <!-- end of col -->
-                <div class="col-lg-5">
-                    <div class="text-container">
-                        
-                    </div> <!-- end of text-container -->
-                </div> <!-- end of col -->
-            </div> <!-- end of row -->
-        </div> <!-- end of container -->
-    </div> <!-- end of basic-1 -->
-    <!-- end of services 1 -->
-
-
-    <!-- Services 2 -->
-    <div class="basic-2">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-7">
-                    <div class="image-container">
-                        <img src="images/com.jpg" style="width:110%; height:auto;">
-                    </div> <!-- end of image-container -->
-                </div> <!-- end of col -->
-                <div class="col-lg-5">
-                    <div class="text-container">
-                        <h2>WHY CHOOSE US?</h2>
-                        <p><strong> Layanan Terlengkap-</strong>  One-stop solution untuk semua kebutuhan digital Anda </p>
-                        <p><strong>Harga Kompetitif -</strong> Solusi premium yang tetap terjangkau untuk berbagai skala organisasi. </p>
-                        <p><strong>Berorientasi Hasil -</strong>   Kami fokus pada efektivitas strategi dan pencapaian target klien. </p>
-                        <p><strong>Tim Ahli -</strong> Kami fokus pada efektivitas strategi dan pencapaian target klien. </p>
-                </div> <!-- end of col -->
-            </div> <!-- end of row -->
-        </div> <!-- end of container -->
-    </div> <!-- end of basic-2 -->
-    <!-- end of services 2 -->
-    <!-- Services 3 -->
-    <div class="basic-3">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-7">
-                    </div> <!-- end of image-container -->
-                </div> <!-- end of col -->
-                <div class="col-lg-5">     
-                    </div> <!-- end of text-container -->
-                </div> <!-- end of col -->
-            </div> <!-- end of row -->
-        </div> <!-- end of container -->
-    </div> <!-- end of basic-3 -->
-    <!-- end of services 3 -->
-    <!-- Projects -->
-	<div id="projects" class="filter bg-gray">
-		<div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full flex flex-col items-center text-center">
+            <div class="w-full max-w-4xl mx-auto flex flex-col items-center">
+                <!-- Glowing Badge -->
+                <div class="reveal-up relative group cursor-default mb-8">
+                    <div
+                        class="absolute -inset-1 bg-gradient-to-r from-secondary to-yellow-500 rounded-full blur opacity-30 group-hover:opacity-60 transition duration-500">
                     </div>
-                    <h2 class="h2-heading">OUR CLIENT</h2>
-                </div> <!-- end of col -->
-            </div> <!-- end of row -->
-            <div class="row">
-                <div class="col-lg-12">
-                    
-                   
-                    <div class="grid">
-                        <div class="element-item finance">
-                            <a href="article.html">
-                                <img class="img-fluid" src="images/seorang.jpg" alt="alternative">
-                                <p><strong>Perseorangan & Komunitas</strong> -  Untuk pengembangan diri dan hobi menjadi profesi</p>
-                            </a>
-                        </div>
-                        <div class="element-item finance">
-                            <a href="article.html">
-                                <img class="img-fluid" src="images/umkm.jpg" alt="alternative">
-                                <p><strong>UMKM</strong> - Mendorong bisnis lokal naik kelas melalui digitalisasi.</p>
-                            </a>
-                        </div>
-                        <div class="element-item finance">
-                            <a href="article.html">
-                                <img class="img-fluid" src="images/corporate.jpg" alt="alternative">
-                                <p><strong>Perusahaan(CORPORATE)</strong> - Optimasi performa bisnis dan efisiensi pemasaran</p>
-                            </a>
-                        </div>
-                        <div class="element-item business finance">
-                            <a href="article.html">
-                                <img class="img-fluid" src="images/lembaga.jpg" alt="alternative">
-                                <p><strong>Lembaga Sosial & Pemerintah</strong> - Digitalisasi layanan publik dan kampanye sosial.</p>
-                            </a>
-                        </div>
-                        <div class="element-item business finance">
-                            <a href="article.html">
-                                <img class="img-fluid" src="images/partai.jpg" alt="alternative">
-                                <p><strong>Partai Politik</strong> - Strategi komunikasi digital dan branding citra politik</p>
-                            </a>
-                        </div>
-                        
-                        </div>
-                    </div> <!-- end of grid -->
-                    <!-- end of filter -->
-                    
-                </div> <!-- end of col -->
-            </div> <!-- end of row -->
-		</div> <!-- end of container -->
-    </div> <!-- end of filter -->
-    <!-- end of projects -->
-
-
-    <!-- Testimonials -->
-    <div class="slider-1">
-        <img class="text-decoration img-fluid" src="images/bandung.jpg" alt="alternative">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-
-                    <!-- Card Slider -->
-                    <div class="slider-container">
-                        <div class="swiper-container card-slider">
-                            <div class="swiper-wrapper">
-                                
-                                
-        
-                            <!-- Add Arrows -->
-                            <div class="swiper-button-next"></div>
-                            <div class="swiper-button-prev"></div>
-                            <!-- end of add arrows -->
-        
-                        </div> <!-- end of swiper-container -->
-                    </div> <!-- end of slider-container -->
-                    <!-- end of card slider -->
-
-                </div> <!-- end of col -->
-            </div> <!-- end of row -->
-        </div> <!-- end of container -->
-    </div> <!-- end of slider-1 -->
-    <!-- end of testimonials -->
-
-
-                </div> <!-- end of col -->
-            </div> <!-- end of row -->
-        </div> <!-- end of container -->
-    </div> <!-- end of counter -->
-    <!-- end of statistics -->
-
-
-    <!-- Contact -->
-    <div id="contact" class="form-1">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <h2 class="h2-heading">CONTACT</h2>
-                    <div class="col-lg-12"></div>
-                    <p class="p-heading">Siap mengakselerasi potensi digital Anda? Mari berkolaborasi.</p>
-                    <ul class="list-unstyled li-space-lg">
-                        <li><i class="fas fa-map-marker-alt"></i> &nbsp;<a href="https://maps.app.goo.gl/RfNWtRxhLUKAgogn6" target="_blank">Ruko No.1, Komplek Tamansari Bukit Bandung</a></li>
-                        <li><target="_blank" style="font-size: 17px; color: #25D366;">
-    <i class="fab fa-whatsapp"></i> &nbsp;<a href="https://wa.me/6281994295539">Hubungi Kami </a>
-                        <li><i class="fas fa-envelope"></i> &nbsp;<a href="mailto:contact@site.com">admin@bandungdigitalcamp.com</a></li>
-                    </ul>
-                </div> <!-- end of col -->
-            </div> <!-- end of row -->
-            <div class="row">
-                <div class="col-lg-10 offset-lg-1">
-                    
-                    <!-- Contact Form -->
-                    
-
-                </div> <!-- end of col -->
-            </div> <!-- end of row -->
-        </div> <!-- end of container -->
-    </div> <!-- end of form-1 -->
-    <!-- end of contact -->
-
-
-    <!-- Footer -->
-    <div class="footer">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="footer-col first">
-                    </div> <!-- end of footer-col -->
-                    <div class="footer-col second">
-                        
-                        
-                    
+                    <div
+                        class="relative inline-flex items-center gap-3 py-2 px-6 rounded-full bg-white/10 border border-white/20 font-medium text-sm backdrop-blur-xl text-white">
+                        <span class="flex h-2 w-2 relative">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
                         </span>
-                    </div> <!-- end of footer-col -->
-                </div> <!-- end of col -->
-            </div> <!-- end of row -->
-        </div> <!-- end of container -->
-    </div> <!-- end of footer -->  
-    <!-- end of footer -->
+                        Pusat Layanan Digital #1 di Bandung
+                    </div>
+                </div>
 
+                <h1
+                    class="reveal-up delay-100 text-5xl sm:text-6xl md:text-7xl lg:text-[5rem] font-heading font-bold text-white leading-[1.05] tracking-tight mb-8">
+                    Akselerasi Bisnis<br>
+                    di Era Digital dengan <br />
+                    <span class="text-gradient">Solusi Terintegrasi.</span>
+                </h1>
 
-    <!-- Copyright -->
-    >
+                <p
+                    class="reveal-up delay-200 text-lg sm:text-xl text-gray-300 mb-12 max-w-2xl font-light leading-relaxed">
+                    Tingkatkan skill SDM Anda dan eksekusi strategi pemasaran yang berdampak langsung pada pertumbuhan
+                    bisnis secara eksponensial.
+                </p>
 
-            
-        </div> <!-- end of container -->
-    </div> <!-- end of copyright --> 
-    <!-- end of copyright -->
-    
+                <div class="reveal-up delay-300 flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
+                    <!-- Magnetic Primary Button -->
+                    <a href="#services" class="relative group inline-flex justify-center w-full sm:w-auto">
+                        <div
+                            class="absolute -inset-0.5 bg-gradient-to-r from-primary to-cyan-300 rounded-full blur opacity-60 group-hover:opacity-100 transition duration-500">
+                        </div>
+                        <span
+                            class="relative inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-navy font-bold rounded-full w-full sm:w-auto transition-transform group-hover:scale-[1.02]">
+                            Mulai Transformasi <i class="fa-solid fa-arrow-down-long animate-bounce mt-1"></i>
+                        </span>
+                    </a>
 
-    <!-- Back To Top Button -->
-    <button onclick="topFunction()" id="myBtn">
-        <img src="images/bandung.jpg" alt="alternative">
-    </button>
-    <!-- end of back to top button -->
-    	
-    <!-- Scripts -->
-    <script src="js/bootstrap.min.js"></script> <!-- Bootstrap framework -->
-    <script src="js/swiper.min.js"></script> <!-- Swiper for image and text sliders -->
-    <script src="js/purecounter.min.js"></script> <!-- Purecounter counter for statistics numbers -->
-    <script src="js/isotope.pkgd.min.js"></script> <!-- Isotope for filter -->
-    <script src="js/scripts.js"></script> <!-- Custom scripts -->
+                    <!-- Secondary Glass Button -->
+                    <a href="#contact"
+                        class="inline-flex items-center justify-center px-8 py-4 bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold rounded-full transition-all backdrop-blur-md w-full sm:w-auto">
+                        Konsultasi Gratis
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- About Section (Premium Minimalist) --- -->
+    <section id="about" class="py-32 bg-white relative overflow-hidden">
+        <!-- Floating shapes using brand colors -->
+        <div
+            class="absolute top-20 right-0 w-[500px] h-[500px] bg-cyan-50 rounded-full filter blur-[100px] -translate-y-1/2 translate-x-1/3">
+        </div>
+        <div
+            class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-orange-50 rounded-full filter blur-[100px] translate-y-1/3 -translate-x-1/3">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+                <!-- Image Composition -->
+                <div class="relative reveal-left">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-tr from-primary to-secondary rounded-[2rem] transform -rotate-3 scale-105 opacity-20 blur-2xl">
+                    </div>
+
+                    <div
+                        class="relative rounded-[2.5rem] overflow-hidden border-8 border-white shadow-[0_20px_50px_rgba(87,100,128,0.2)]">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80"
+                            alt="Team Meeting"
+                            class="w-full object-cover h-[500px] lg:h-[600px] transition-transform duration-700 hover:scale-105">
+
+                        <!-- Overlay gradient for depth -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent">
+                        </div>
+                    </div>
+
+                    <!-- Floating Achievement Card -->
+                    <div
+                        class="absolute -bottom-10 -right-6 md:-right-12 bg-white/95 backdrop-blur-xl p-6 md:p-8 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-white flex items-center gap-6 animate-float z-20">
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-secondary rounded-full blur-md opacity-50"></div>
+                            <div
+                                class="relative bg-gradient-to-br from-[#F48221] to-[#ff9e44] w-16 h-16 rounded-full flex items-center justify-center text-white">
+                                <i class="fa-solid fa-trophy text-2xl"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="font-heading font-bold text-navy text-3xl">Top #1</p>
+                            <p class="text-sm font-semibold text-gray-500 tracking-wider">DIGITAL PARTNER</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Typography & Content -->
+                <div class="reveal-right lg:pl-10 mt-12 lg:mt-0">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-50 text-primary font-bold tracking-widest uppercase text-xs mb-6 border border-cyan-100">
+                        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Who We Are
+                    </div>
+                    <h3
+                        class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-navy mb-8 leading-[1.1] tracking-tight">
+                        Mitra Strategis <br />
+                        <span class="text-gradient-brand">Ekosistem Digital</span> Anda.
+                    </h3>
+                    <p class="text-gray-600 mb-10 leading-relaxed text-lg font-light">
+                        <strong class="font-bold text-navy">PT Bandung Digital Camp</strong> adalah perusahaan konsultan
+                        pemasaran yang hadir sebagai pusat layanan terbaik dan terlengkap di bidang Digital Marketing.
+                        Kami membangun jembatan antara potensi Anda dan kesuksesan di era digital.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div
+                            class="p-6 rounded-3xl bg-gray-50 border border-gray-100 hover:border-primary/30 hover:bg-white hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 group">
+                            <div class="flex gap-5">
+                                <div
+                                    class="bg-white shadow-sm w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                                    <i class="fa-solid fa-eye text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-heading font-bold text-xl text-navy mb-2">Visi Kami</h4>
+                                    <p class="text-gray-600 leading-relaxed text-sm">Menjadi pusat inkubasi dan solusi
+                                        digital marketing terdepan yang memberdayakan ekonomi kreatif di tingkat
+                                        nasional.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="p-6 rounded-3xl bg-gray-50 border border-gray-100 hover:border-secondary/30 hover:bg-white hover:shadow-xl hover:shadow-secondary/10 transition-all duration-300 group">
+                            <div class="flex gap-5">
+                                <div
+                                    class="bg-white shadow-sm w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0 text-secondary group-hover:bg-secondary group-hover:text-white transition-colors duration-300">
+                                    <i class="fa-solid fa-bullseye text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-heading font-bold text-xl text-navy mb-3">Misi Kami</h4>
+                                    <ul class="text-gray-600 text-sm space-y-3 font-medium">
+                                        <li class="flex items-center gap-3">
+                                            <div class="bg-green-100 p-1.5 rounded-full"><i
+                                                    class="fa-solid fa-check text-green-600 text-[10px]"></i></div>
+                                            Edukasi digital aplikatif.
+                                        </li>
+                                        <li class="flex items-center gap-3">
+                                            <div class="bg-green-100 p-1.5 rounded-full"><i
+                                                    class="fa-solid fa-check text-green-600 text-[10px]"></i></div>
+                                            Pemasaran terintegrasi teknologi terkini.
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Services Section (Cards with Inner Glow) --- -->
+    <section id="services" class="py-32 bg-[#f8fafc] relative z-10">
+        <!-- Background Grid -->
+        <div class="absolute inset-0 bg-grid-pattern opacity-[0.03] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center max-w-3xl mx-auto mb-20 reveal-up">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-50 text-secondary font-bold tracking-widest uppercase text-xs mb-6 border border-orange-100">
+                    Our Services
+                </div>
+                <h3 class="text-4xl md:text-5xl font-heading font-bold text-navy mb-6 leading-tight tracking-tight">
+                    Solusi <span class="text-gradient-brand">End-to-End</span><br>Tantangan Digital</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Cards -->
+                <div
+                    class="service-card bg-white p-10 rounded-[2.5rem] border border-gray-200 reveal-up delay-100 group">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-cyan-50 text-primary flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-graduation-cap text-3xl"></i>
+                    </div>
+                    <h4
+                        class="font-heading font-bold text-2xl text-navy mb-4 group-hover:text-primary transition-colors">
+                        Education & Training</h4>
+                    <p class="text-gray-500 leading-relaxed font-light">Pelatihan, Kursus, Workshop, hingga Bootcamp
+                        intensif untuk menguasai skill digital marketing dari dasar hingga mahir.</p>
+                </div>
+
+                <div
+                    class="service-card bg-white p-10 rounded-[2.5rem] border border-gray-200 reveal-up delay-200 group">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-orange-50 text-secondary flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-chalkboard-user text-3xl"></i>
+                    </div>
+                    <h4
+                        class="font-heading font-bold text-2xl text-navy mb-4 group-hover:text-secondary transition-colors">
+                        Mentoring & Coaching</h4>
+                    <p class="text-gray-500 leading-relaxed font-light">Pendampingan eksklusif bersama praktisi ahli
+                        untuk memastikan strategi bisnis Anda berjalan di jalur yang benar dan efisien.</p>
+                </div>
+
+                <div
+                    class="service-card bg-white p-10 rounded-[2.5rem] border border-gray-200 reveal-up delay-300 group">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-slate-100 text-navy flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-navy group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-chart-line text-3xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-2xl text-navy mb-4 group-hover:text-navy transition-colors">
+                        Marketing Agency</h4>
+                    <p class="text-gray-500 leading-relaxed font-light">Kami bertindak sebagai agen pemasaran
+                        profesional yang siap mengeksekusi kampanye untuk melejitkan penjualan produk Anda.</p>
+                </div>
+
+                <div
+                    class="service-card bg-white p-10 rounded-[2.5rem] border border-gray-200 reveal-up delay-100 group">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-cyan-50 text-primary flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                        <i class="fa-regular fa-thumbs-up text-3xl"></i>
+                    </div>
+                    <h4
+                        class="font-heading font-bold text-2xl text-navy mb-4 group-hover:text-primary transition-colors">
+                        Social Media Mgt.</h4>
+                    <p class="text-gray-500 leading-relaxed font-light">Jasa kelola konten, desain, copywriting, dan
+                        interaksi media sosial secara profesional agar engagement meningkat pesat.</p>
+                </div>
+
+                <div
+                    class="service-card bg-white p-10 rounded-[2.5rem] border border-gray-200 reveal-up delay-200 group">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-orange-50 text-secondary flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-gem text-3xl"></i>
+                    </div>
+                    <h4
+                        class="font-heading font-bold text-2xl text-navy mb-4 group-hover:text-secondary transition-colors">
+                        Product Branding</h4>
+                    <p class="text-gray-500 leading-relaxed font-light">Membangun identitas visual, logo, kemasan, dan
+                        pesan brand yang kuat agar mudah diingat dan dipilih oleh konsumen.</p>
+                </div>
+
+                <div
+                    class="service-card bg-white p-10 rounded-[2.5rem] border border-gray-200 reveal-up delay-300 group">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-slate-100 text-navy flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-navy group-hover:text-white transition-all duration-300">
+                        <i class="fa-solid fa-laptop-code text-3xl"></i>
+                    </div>
+                    <h4 class="font-heading font-bold text-2xl text-navy mb-4 group-hover:text-navy transition-colors">
+                        Tech & Support Sys.</h4>
+                    <p class="text-gray-500 leading-relaxed font-light">Pengembangan Website, Landing Page, dan Aplikasi
+                        kustom sebagai infrastruktur digital utama pondasi bisnis Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Infinite Marquee (Clients Section Upgrade) --- -->
+    <section id="clients" class="py-20 bg-white border-y border-gray-100 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 text-center reveal-up">
+            <h3 class="text-2xl md:text-3xl font-heading font-bold text-navy">Dipercaya oleh berbagai entitas industri
+            </h3>
+        </div>
+
+        <!-- Marquee Container -->
+        <div class="relative flex overflow-x-hidden group marquee-container bg-slate-50/50 py-10">
+            <!-- Gradient fading edges -->
+            <div class="absolute top-0 bottom-0 left-0 w-24 bg-gradient-to-r from-white to-transparent z-10"></div>
+            <div class="absolute top-0 bottom-0 right-0 w-24 bg-gradient-to-l from-white to-transparent z-10"></div>
+
+            <!-- First Track -->
+            <div class="animate-marquee whitespace-nowrap flex items-center gap-16 px-8">
+                <!-- Item -->
+                <div
+                    class="flex items-center gap-4 opacity-50 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 cursor-default">
+                    <i class="fa-solid fa-user text-4xl text-primary"></i> <span
+                        class="text-xl font-bold font-heading text-navy">Perseorangan</span>
+                </div>
+                <div
+                    class="flex items-center gap-4 opacity-50 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 cursor-default">
+                    <i class="fa-solid fa-store text-4xl text-secondary"></i> <span
+                        class="text-xl font-bold font-heading text-navy">UMKM Lokal</span>
+                </div>
+                <div
+                    class="flex items-center gap-4 opacity-50 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 cursor-default">
+                    <i class="fa-solid fa-building text-4xl text-navy"></i> <span
+                        class="text-xl font-bold font-heading text-navy">Corporate</span>
+                </div>
+                <div
+                    class="flex items-center gap-4 opacity-50 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 cursor-default">
+                    <i class="fa-solid fa-landmark text-4xl text-secondary"></i> <span
+                        class="text-xl font-bold font-heading text-navy">Lembaga/Gov</span>
+                </div>
+                <div
+                    class="flex items-center gap-4 opacity-50 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 cursor-default">
+                    <i class="fa-solid fa-users text-4xl text-primary"></i> <span
+                        class="text-xl font-bold font-heading text-navy">Tokoh Publik</span>
+                </div>
+            </div>
+
+            <!-- Second Track (Duplicate for seamless loop) -->
+            <div class="absolute top-10 animate-marquee2 whitespace-nowrap flex items-center gap-16 px-8">
+                <div
+                    class="flex items-center gap-4 opacity-50 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 cursor-default">
+                    <i class="fa-solid fa-user text-4xl text-primary"></i> <span
+                        class="text-xl font-bold font-heading text-navy">Perseorangan</span>
+                </div>
+                <div
+                    class="flex items-center gap-4 opacity-50 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 cursor-default">
+                    <i class="fa-solid fa-store text-4xl text-secondary"></i> <span
+                        class="text-xl font-bold font-heading text-navy">UMKM Lokal</span>
+                </div>
+                <div
+                    class="flex items-center gap-4 opacity-50 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 cursor-default">
+                    <i class="fa-solid fa-building text-4xl text-navy"></i> <span
+                        class="text-xl font-bold font-heading text-navy">Corporate</span>
+                </div>
+                <div
+                    class="flex items-center gap-4 opacity-50 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 cursor-default">
+                    <i class="fa-solid fa-landmark text-4xl text-secondary"></i> <span
+                        class="text-xl font-bold font-heading text-navy">Lembaga/Gov</span>
+                </div>
+                <div
+                    class="flex items-center gap-4 opacity-50 hover:opacity-100 transition-opacity grayscale hover:grayscale-0 cursor-default">
+                    <i class="fa-solid fa-users text-4xl text-primary"></i> <span
+                        class="text-xl font-bold font-heading text-navy">Tokoh Publik</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Contact Section (Premium with Bandung Background) --- -->
+    <section id="contact" class="py-32 relative overflow-hidden z-0 bg-dark">
+        <!-- Latar Belakang Foto Kota Bandung dengan Parallax (bg-fixed) -->
+        <div class="absolute inset-0 bg-[url('images/contact-bg.png')] bg-cover bg-center bg-fixed opacity-70 -z-20">
+        </div>
+
+        <!-- Overlay Gradien Mewah (Menjaga agar teks tetap terbaca) -->
+        <div class="absolute inset-0 bg-gradient-to-b from-dark via-navy/90 to-dark -z-10"></div>
+
+        <!-- Grid pattern & Lighting Orbs -->
+        <div class="absolute inset-0 bg-grid-dark opacity-30 -z-10 mix-blend-overlay"></div>
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-primary/30 rounded-full blur-[120px] -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20 reveal-up">
+                <span
+                    class="inline-flex items-center gap-2 py-2 px-6 rounded-full bg-white/10 border border-white/20 font-bold text-sm mb-6 backdrop-blur-md text-white shadow-xl">
+                    <i class="fa-solid fa-bolt text-secondary"></i> Ready to Start?
+                </span>
+                <h3 class="text-5xl md:text-6xl font-heading font-black text-white mb-6 tracking-tight">Mari Bangun
+                    Sinergi <br />di <span class="text-gradient">Kota Kembang</span></h3>
+                <p class="text-gray-300 max-w-2xl mx-auto text-xl font-light">Jangan ragu untuk menghubungi tim ahli
+                    kami. Kami siap mengakselerasi potensi digital Anda.</p>
+            </div>
+
+            <!-- Floating Glass Container -->
+            <div
+                class="glass-dark rounded-[3rem] p-4 md:p-6 shadow-[0_0_80px_rgba(0,165,227,0.15)] reveal-up delay-200">
+                <div class="grid lg:grid-cols-2 gap-4 lg:gap-6">
+
+                    <!-- Contact Cards -->
+                    <div
+                        class="p-8 md:p-12 flex flex-col justify-center bg-white/5 rounded-[2.5rem] border border-white/5 backdrop-blur-sm">
+                        <div class="space-y-6">
+                            <!-- WhatsApp -->
+                            <a href="https://wa.me/6281994295539" target="_blank"
+                                class="flex items-center gap-6 p-6 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-green-500/50 transition-all duration-300 group">
+                                <div
+                                    class="w-16 h-16 flex-shrink-0 rounded-2xl bg-green-500/20 border border-green-500/30 flex items-center justify-center text-green-400 group-hover:bg-green-500 group-hover:text-white transition-all duration-300 shadow-[0_0_30px_rgba(34,197,94,0.1)]">
+                                    <i class="fa-brands fa-whatsapp text-3xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-400 font-medium mb-1">Chat via WhatsApp</p>
+                                    <p class="font-bold text-white tracking-wide" style="font-size: 14px;">+62
+                                        819-9429-5539</p>
+                                </div>
+                            </a>
+
+                            <!-- Email -->
+                            <a href="mailto:admin@bandungdigitalcamp.com"
+                                class="flex items-center gap-6 p-6 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-primary/50 transition-all duration-300 group">
+                                <div
+                                    class="w-16 h-16 flex-shrink-0 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-[0_0_30px_rgba(0,165,227,0.1)]">
+                                    <i class="fa-solid fa-envelope text-3xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-gray-400 font-medium mb-1">Kirim Email</p>
+                                    <p class="font-bold text-xl text-white break-all tracking-wide"
+                                        style="font-size: 1.1rem;">
+                                        admin@bandungdigitalcamp.com</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Modern Map Container -->
+                    <div
+                        class="relative min-h-[400px] lg:min-h-full rounded-[2.5rem] overflow-hidden border border-white/10 bg-dark group shadow-inner">
+
+                        <!-- Premium overlay badge -->
+                        <div
+                            class="absolute top-6 left-6 z-10 bg-navy/80 backdrop-blur-xl px-6 py-4 rounded-2xl border border-white/10 flex items-center gap-4 transition-transform transform group-hover:scale-105 shadow-2xl">
+                            <div
+                                class="relative flex h-12 w-12 items-center justify-center rounded-full bg-secondary/20">
+                                <span
+                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-40"></span>
+                                <i class="fa-solid fa-location-dot text-2xl text-secondary"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-bold text-gray-300 uppercase tracking-widest">Headquarters
+                                </p>
+                                <p class="text-base font-bold text-white leading-tight mt-1">Tamansari Bukit</p>
+                            </div>
+                        </div>
+
+                        <!-- Dark themed map via CSS filters -->
+                        <iframe title="Google Maps Location"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.8872051708217!2d107.68236499999999!3d-6.904089900000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68dd7e4c5b71a9%3A0xf7221609b4d19f1b!2sPT.%20Bandung%20Digital%20Camp!5e0!3m2!1sen!2sid!4v1776043019050!5m2!1sen!2sid"
+                            class="w-full h-full border-0 absolute inset-0 filter invert-[90%] hue-rotate-180 contrast-100 opacity-80 transition-all duration-700 group-hover:opacity-100"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- Ultra Minimal Footer --- -->
+    <footer class="bg-dark text-gray-400 py-12 border-t border-white/5 relative z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <!-- Footer Logo -->
+                <div class="flex items-center gap-2">
+                    <img src="images/logo.png" alt="Bandung Digital Camp Logo"
+                        class="h-16 w-auto rounded-lg object-contain p-1.5 opacity-90 hover:opacity-100 transition-opacity"
+                        onerror="this.onerror=null; this.src='https://via.placeholder.com/200x60/ffffff/576480?text=Digicamp';">
+                </div>
+                <div class="flex gap-4">
+                    <a href="https://www.instagram.com/bandungdigitalcamp/" target="_blank"
+                        class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-secondary hover:text-white transition-all duration-300"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300"><i
+                            class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#"
+                        class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-navy hover:text-white transition-all duration-300"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                </div>
+                <div class="text-sm font-medium">
+                    &copy; <span id="year"></span> PT Bandung Digital Camp.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- --- Back to Top --- -->
+    <a href="#home" id="back-to-top"
+        class="fixed bottom-8 right-8 bg-white text-navy w-14 h-14 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(255,255,255,0.3)] transition-all duration-500 transform scale-0 opacity-0 z-50 hover:-translate-y-2 group">
+        <i class="fa-solid fa-arrow-up group-hover:animate-bounce text-primary"></i>
+    </a>
+
+    <!-- --- Scripts --- -->
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle animation
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const navPill = document.getElementById('nav-pill');
+        const mobileBtnContainer = document.getElementById('mobile-btn-container');
+
+        function toggleMenu() {
+            if (menu.classList.contains('scale-y-0')) {
+                menu.classList.remove('hidden');
+                setTimeout(() => {
+                    menu.classList.remove('scale-y-0', 'opacity-0');
+                    menu.classList.add('scale-y-100', 'opacity-100');
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-xmark');
+                }, 10);
+            } else {
+                menu.classList.remove('scale-y-100', 'opacity-100');
+                menu.classList.add('scale-y-0', 'opacity-0');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+                setTimeout(() => {
+                    menu.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        btn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Navbar blur & Back to top visibility on scroll
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const backToTop = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('glass-nav', 'py-2');
+                navbar.classList.remove('py-4');
+                navPill.classList.remove('glass-dark');
+                navPill.classList.add('bg-transparent', 'border-transparent');
+                mobileBtnContainer.classList.remove('glass-dark');
+                mobileBtnContainer.classList.add('bg-transparent', 'border-transparent');
+
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white', 'hover:bg-white/10');
+                    link.classList.add('text-navy', 'hover:bg-slate-100');
+                });
+                menuIcon.classList.remove('text-white');
+                menuIcon.classList.add('text-navy');
+
+                backToTop.classList.remove('scale-0', 'opacity-0');
+                backToTop.classList.add('scale-100', 'opacity-100');
+            } else {
+                navbar.classList.remove('glass-nav', 'py-2');
+                navbar.classList.add('py-4');
+                navPill.classList.add('glass-dark');
+                navPill.classList.remove('bg-transparent', 'border-transparent');
+                mobileBtnContainer.classList.add('glass-dark');
+                mobileBtnContainer.classList.remove('bg-transparent', 'border-transparent');
+
+                navLinks.forEach(link => {
+                    link.classList.add('text-white', 'hover:bg-white/10');
+                    link.classList.remove('text-navy', 'hover:bg-slate-100');
+                });
+                menuIcon.classList.add('text-white');
+                menuIcon.classList.remove('text-navy');
+
+                backToTop.classList.add('scale-0', 'opacity-0');
+                backToTop.classList.remove('scale-100', 'opacity-100');
+            }
+        });
+
+        // --- Intersection Observer untuk Animasi Scroll Premium (Blur to Focus) ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal-up, .reveal-left, .reveal-right");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 50;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        setTimeout(reveal, 100);
+    </script>
 </body>
+
 </html>
